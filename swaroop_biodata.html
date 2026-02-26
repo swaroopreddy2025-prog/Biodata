@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biodata – Pinreddy Sai Swaroop</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --cream: #fdf8f0;
+    --dark: #1a1209;
+    --maroon: #6b1f2a;
+    --text: #3a2a10;
+    --muted: #8a7a60;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Decorative background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(107,31,42,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 50px 30px 70px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Ornamental border frame */
+  .frame {
+    border: 1px solid var(--gold);
+    padding: 50px 60px;
+    position: relative;
+    animation: fadeIn 1s ease forwards;
+  }
+  @media(max-width:600px){ .frame { padding: 30px 20px; } }
+
+  .frame::before, .frame::after {
+    content: '';
+    position: absolute;
+    width: 24px; height: 24px;
+    border-color: var(--maroon);
+    border-style: solid;
+  }
+  .frame::before { top: -4px; left: -4px; border-width: 3px 0 0 3px; }
+  .frame::after  { bottom: -4px; right: -4px; border-width: 0 3px 3px 0; }
+
+  .corner-tr, .corner-bl {
+    position: absolute;
+    width: 24px; height: 24px;
+    border-color: var(--maroon);
+    border-style: solid;
+  }
+  .corner-tr { top: -4px; right: -4px; border-width: 3px 3px 0 0; }
+  .corner-bl { bottom: -4px; left: -4px; border-width: 0 0 3px 3px; }
+
+  /* Header */
+  .header { text-align: center; margin-bottom: 40px; }
+
+  .header .subtitle {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 600;
+    color: var(--dark);
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+
+  .header h1 span {
+    display: block;
+    font-size: 0.55em;
+    font-weight: 400;
+    color: var(--maroon);
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px auto;
+    width: fit-content;
+  }
+  .divider-line { width: 80px; height: 1px; background: linear-gradient(to right, transparent, var(--gold)); }
+  .divider-line.rev { background: linear-gradient(to left, transparent, var(--gold)); }
+  .divider-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 36px;
+    animation: slideUp 0.7s ease both;
+  }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--maroon);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold-light), transparent);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px 24px;
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 14px;
+    border-left: 2px solid var(--gold-light);
+    transition: border-color 0.2s;
+  }
+  .item:hover { border-color: var(--gold); }
+
+  .item-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .item-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--dark);
+    font-weight: 400;
+  }
+
+  /* Contact highlight */
+  .contact-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(107,31,42,0.05));
+    border: 1px solid rgba(201,168,76,0.35);
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .contact-item .item-value a {
+    color: var(--maroon);
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .contact-item .item-value a:hover { border-color: var(--maroon); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 38px;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="frame">
+    <div class="corner-tr"></div>
+    <div class="corner-bl"></div>
+
+    <!-- Header -->
+    <div class="header">
+      <p class="subtitle">Matrimonial Biodata</p>
+      <h1>
+        <span>Pinreddy</span>
+        Sai Swaroop
+      </h1>
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-line rev"></div>
+      </div>
+    </div>
+
+    <!-- Personal Details -->
+    <div class="section">
+      <div class="section-title">Personal Details</div>
+      <div class="grid">
+        <div class="item">
+          <span class="item-label">Date of Birth</span>
+          <span class="item-value">20 May 1997</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Place of Birth</span>
+          <span class="item-value">Karimnagar</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Time of Birth</span>
+          <span class="item-value">08:00 PM</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Rashi</span>
+          <span class="item-value">Vrushaba (Taurus)</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Nakshatra</span>
+          <span class="item-value">Swathi Nakshatra</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Complexion</span>
+          <span class="item-value">Fair</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Height</span>
+          <span class="item-value">5 Feet 6 Inches</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Gotra</span>
+          <span class="item-value">Malcharla</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin-bottom:30px;">
+      <div class="divider-line"></div>
+      <div class="divider-diamond" style="width:5px;height:5px;"></div>
+      <div class="divider-line rev"></div>
+    </div>
+
+    <!-- Education & Profession -->
+    <div class="section">
+      <div class="section-title">Education &amp; Profession</div>
+      <div class="grid">
+        <div class="item">
+          <span class="item-label">Qualification</span>
+          <span class="item-value">Bachelor of Pharmacy</span>
+        </div>
+        <div class="item">
+          <span class="item-label">College</span>
+          <span class="item-value">Vaageswari Institute of Pharmaceutical Sciences</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Profession</span>
+          <span class="item-value">Data Analyst (Clinical)</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Employer</span>
+          <span class="item-value">Excelra Knowledge Solutions, NSL SEZ Arena, Uppal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin-bottom:30px;">
+      <div class="divider-line"></div>
+      <div class="divider-diamond" style="width:5px;height:5px;"></div>
+      <div class="divider-line rev"></div>
+    </div>
+
+    <!-- Family Details -->
+    <div class="section">
+      <div class="section-title">Family Details</div>
+      <div class="grid">
+        <div class="item">
+          <span class="item-label">Father</span>
+          <span class="item-value">Pinreddy Ananthareddy (Late)</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Mother</span>
+          <span class="item-value">Lakshmi (Home Maker)</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Sibling</span>
+          <span class="item-value">Elder Sister (Married)</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Residential Address</span>
+          <span class="item-value">Garshakurthi, Gangadhara, Karimnagar</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin-bottom:30px;">
+      <div class="divider-line"></div>
+      <div class="divider-diamond" style="width:5px;height:5px;"></div>
+      <div class="divider-line rev"></div>
+    </div>
+
+    <!-- Contact -->
+    <div class="section">
+      <div class="section-title">Contact Details</div>
+      <div class="contact-box">
+        <div class="item contact-item">
+          <span class="item-label">Contact Person</span>
+          <span class="item-value">Pinreddy Lakshmi</span>
+        </div>
+        <div class="item contact-item">
+          <span class="item-label">Phone</span>
+          <span class="item-value"><a href="tel:+918096306474">+91 80963 06474</a></span>
+        </div>
+        <div class="item contact-item">
+          <span class="item-label">Email</span>
+          <span class="item-value"><a href="mailto:swarooppinreddy@gmail.com">swarooppinreddy@gmail.com</a></span>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+</body>
+</html>
